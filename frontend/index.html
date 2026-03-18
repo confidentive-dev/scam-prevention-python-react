@@ -1,0 +1,60 @@
+<!--
+  index.html — The ONE and ONLY HTML file in our React app.
+
+  WAIT, ONLY ONE HTML FILE?
+    Yes! React is a "Single Page Application" (SPA). That means:
+    - The browser loads this ONE HTML file
+    - React takes over and dynamically updates the page content
+    - When you "navigate" to a different page, React just swaps the content
+      inside the <div id="root"> — no new HTML page is loaded
+
+  WHAT'S IN THIS FILE:
+    1. Standard HTML boilerplate (doctype, charset, viewport)
+    2. A <div id="root"> where React will render the entire application
+    3. A <script> tag that loads our React application code
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Character encoding — UTF-8 supports all languages and emojis -->
+    <meta charset="UTF-8" />
+
+    <!-- Viewport meta tag — Makes the page responsive on mobile devices -->
+    <!-- Without this, the page would appear tiny on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Page title — Shows in the browser tab -->
+    <title>ScamShield - Protecting Seniors from Scams</title>
+
+    <!-- Favicon (the small icon in the browser tab) -->
+    <!-- Using a shield emoji as a simple favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>"
+    />
+
+    <!-- Google Fonts — Using Inter for clean, readable text -->
+    <!-- Senior-friendly: we chose a font known for high readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!--
+      This div is where React renders the ENTIRE application.
+      React will replace everything inside this div with our components.
+      The id="root" is how React finds this element.
+    -->
+    <div id="root"></div>
+
+    <!--
+      Load our React application.
+      type="module" means this is a modern ES module (supports import/export).
+      Vite handles transforming our JSX and bundling everything together.
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

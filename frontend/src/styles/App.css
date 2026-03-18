@@ -1,0 +1,916 @@
+/*
+ * App.css — Global styles for the ScamShield application.
+ *
+ * DESIGN PHILOSOPHY FOR SENIORS:
+ *   - Large base font size (18px instead of typical 16px)
+ *   - High contrast colors (dark text on light backgrounds)
+ *   - Generous spacing and padding (easier to click/tap)
+ *   - Clear visual hierarchy (headings, sections, cards)
+ *   - Readable font (Inter — known for excellent screen readability)
+ *   - Large click targets (buttons at least 44x44px per accessibility guidelines)
+ *
+ * CSS ORGANIZATION:
+ *   1. CSS Variables (colors, fonts, spacing — defined once, used everywhere)
+ *   2. Reset & Base styles
+ *   3. Layout (app structure, navbar, main content)
+ *   4. Components (cards, buttons, badges)
+ *   5. Pages (login, dashboard, scam detail, emergency)
+ *   6. Responsive design (mobile-friendly adjustments)
+ */
+
+/* ============================================================================
+ * 1. CSS VARIABLES (Custom Properties)
+ *
+ * Variables start with -- and are defined inside :root (the whole page).
+ * Use them with var(--variable-name).
+ *
+ * WHY VARIABLES?
+ *   If you want to change the primary color, you change it in ONE place
+ *   instead of searching through the entire CSS file.
+ * ============================================================================ */
+:root {
+  /* --- Colors --- */
+  --color-primary: #1a5276;       /* Deep blue — trust, safety, authority */
+  --color-primary-light: #2980b9; /* Lighter blue for hover states */
+  --color-secondary: #27ae60;     /* Green — safety, positive actions */
+  --color-danger: #c0392b;        /* Red — warnings, high risk */
+  --color-warning: #e67e22;       /* Orange — medium risk, caution */
+  --color-safe: #27ae60;          /* Green — low risk, safe */
+
+  /* --- Text colors --- */
+  --color-text: #2c3e50;          /* Dark blue-gray — high contrast on white */
+  --color-text-light: #5d6d7e;    /* Medium gray — for secondary text */
+  --color-text-white: #ffffff;    /* White — for text on dark backgrounds */
+
+  /* --- Background colors --- */
+  --color-bg: #f5f7fa;            /* Very light gray — page background */
+  --color-bg-white: #ffffff;      /* White — card backgrounds */
+  --color-bg-dark: #1a5276;       /* Dark blue — navbar background */
+
+  /* --- Spacing --- */
+  --spacing-xs: 0.5rem;           /* 8px — small gaps */
+  --spacing-sm: 1rem;             /* 16px — standard gaps */
+  --spacing-md: 1.5rem;           /* 24px — medium sections */
+  --spacing-lg: 2rem;             /* 32px — large sections */
+  --spacing-xl: 3rem;             /* 48px — major sections */
+
+  /* --- Typography --- */
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-base: 18px;         /* Larger than typical 16px for readability */
+  --font-size-sm: 16px;           /* Small text */
+  --font-size-lg: 22px;           /* Large text */
+  --font-size-xl: 28px;           /* Extra large headings */
+  --font-size-xxl: 36px;          /* Page titles */
+
+  /* --- Border radius (rounded corners) --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* --- Shadows (subtle depth effect) --- */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================================================
+ * 2. RESET & BASE STYLES
+ *
+ * Reset: Removes default browser styling for consistent cross-browser appearance
+ * Base: Sets default styles for the entire application
+ * ============================================================================ */
+
+/* Remove default margins and padding from all elements */
+/* box-sizing: border-box makes padding included IN the element's size */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base body styles */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;               /* Space between lines — improves readability */
+  -webkit-font-smoothing: antialiased;  /* Smoother fonts on Mac */
+}
+
+/* Remove underlines from links by default */
+a {
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+/* Make links underlined on hover for accessibility */
+a:hover {
+  text-decoration: underline;
+}
+
+/* Make images responsive (never overflow their container) */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================================
+ * 3. LAYOUT
+ * ============================================================================ */
+
+/* App container — full page layout */
+.app {
+  min-height: 100vh;              /* vh = viewport height (100vh = full screen) */
+  display: flex;
+  flex-direction: column;          /* Stack children vertically */
+}
+
+/* Main content area — grows to fill available space */
+.main-content {
+  flex: 1;                         /* Take up all remaining space after navbar */
+  max-width: 1200px;               /* Don't stretch too wide on large screens */
+  width: 100%;
+  margin: 0 auto;                  /* Center horizontally */
+  padding: var(--spacing-lg);
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-white);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  display: flex;                   /* Flexbox: items in a row */
+  align-items: center;             /* Vertically center items */
+  justify-content: space-between;  /* Space between left, center, and right */
+  box-shadow: var(--shadow-md);
+  position: sticky;                /* Navbar stays at top when scrolling */
+  top: 0;
+  z-index: 100;                    /* Make sure navbar is above other content */
+}
+
+/* Logo area (left side of navbar) */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-white);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  gap: var(--spacing-xs);          /* Space between logo icon and text */
+}
+
+.navbar-logo:hover {
+  text-decoration: none;           /* No underline on logo hover */
+  opacity: 0.9;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+/* Navigation links (center of navbar) */
+.navbar-links {
+  display: flex;
+  gap: var(--spacing-md);          /* Space between links */
+}
+
+.nav-link {
+  color: var(--color-text-white);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;  /* Smooth color change on hover */
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+}
+
+/* User info area (right side of navbar) */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;             /* Makes the image circular */
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.user-avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.user-name {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+/* Logout/Sign Out button */
+.btn-logout {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--color-text-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  cursor: pointer;                  /* Hand cursor on hover */
+  transition: background-color 0.2s;
+}
+
+.btn-logout:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================================
+ * 4. COMPONENTS (Reusable UI pieces)
+ * ============================================================================ */
+
+/* --- BUTTONS --- */
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-bg-white);
+  border: 2px solid #dadce0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 56px;               /* Large click target for accessibility */
+}
+
+.btn-google:hover {
+  background-color: #f8f9fa;
+  box-shadow: var(--shadow-sm);
+}
+
+.google-icon {
+  flex-shrink: 0;                  /* Don't shrink the Google logo */
+}
+
+.btn-back {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-xs) 0;
+}
+
+.btn-emergency {
+  display: inline-block;
+  background-color: var(--color-danger);
+  color: var(--color-text-white);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-emergency:hover {
+  background-color: #a93226;
+  text-decoration: none;
+}
+
+/* --- CARDS --- */
+.scam-card {
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--color-text);
+  border: 2px solid transparent;
+}
+
+.scam-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);     /* Slight lift effect */
+  text-decoration: none;
+}
+
+.scam-card-icon {
+  font-size: 48px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.scam-card-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-primary);
+}
+
+.scam-card-summary {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.5;
+}
+
+/* --- SEVERITY BADGES --- */
+.severity-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.severity-high {
+  background-color: #fde8e8;
+  color: var(--color-danger);
+}
+
+.severity-medium {
+  background-color: #fef3e2;
+  color: var(--color-warning);
+}
+
+.severity-low {
+  background-color: #e8f8ef;
+  color: var(--color-safe);
+}
+
+/* --- GRID LAYOUT --- */
+.scam-grid {
+  display: grid;
+  /* auto-fill creates as many columns as will fit */
+  /* minmax(280px, 1fr) means: each column is at least 280px, at most equal share */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+/* ============================================================================
+ * 5. PAGE-SPECIFIC STYLES
+ * ============================================================================ */
+
+/* --- LOGIN PAGE --- */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);  /* Full height minus navbar */
+  padding: var(--spacing-lg);
+}
+
+.login-card {
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.login-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.login-logo {
+  font-size: 64px;
+  display: block;
+  margin-bottom: var(--spacing-sm);
+}
+
+.login-title {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.login-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-light);
+}
+
+.login-description {
+  text-align: left;
+  margin-bottom: var(--spacing-lg);
+}
+
+.login-description p {
+  margin-bottom: var(--spacing-sm);
+}
+
+.feature-list {
+  list-style: none;                /* Remove default bullets */
+  padding: 0;
+}
+
+.feature-list li {
+  padding: var(--spacing-xs) 0;
+  padding-left: var(--spacing-md);
+  position: relative;
+  font-size: var(--font-size-base);
+}
+
+/* Custom check mark bullets */
+.feature-list li::before {
+  content: "✓";                    /* Check mark instead of bullet */
+  position: absolute;
+  left: 0;
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+.login-privacy {
+  margin-top: var(--spacing-md);
+  font-size: 14px;
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
+/* --- DASHBOARD --- */
+.dashboard {
+  padding: var(--spacing-sm) 0;
+}
+
+.welcome-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.welcome-title {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.welcome-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-light);
+}
+
+/* Tip of the Day card */
+.tip-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.tip-card {
+  background: linear-gradient(135deg, #f0f9ff, #e8f4fd);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+}
+
+.tip-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.tip-icon {
+  font-size: 28px;
+}
+
+.tip-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.tip-text {
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Scams section title */
+.section-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.section-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-light);
+}
+
+/* Quick action cards */
+.quick-actions {
+  margin-top: var(--spacing-xl);
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.action-card:hover {
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.emergency-action {
+  border-left: 4px solid var(--color-danger);
+}
+
+.action-icon {
+  font-size: 36px;
+}
+
+.action-text {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.action-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+/* --- SCAM DETAIL PAGE --- */
+.scam-detail-page {
+  padding: var(--spacing-sm) 0;
+}
+
+.scam-detail-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.scam-detail-title {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.scam-detail-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-heading {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+}
+
+.scam-description {
+  font-size: var(--font-size-base);
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+/* Warning signs list */
+.warning-section {
+  background-color: #fff5f5;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-danger);
+}
+
+.warning-list {
+  list-style: none;
+  padding: 0;
+}
+
+.warning-item {
+  padding: var(--spacing-xs) 0;
+  padding-left: var(--spacing-lg);
+  position: relative;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+.warning-item::before {
+  content: "⚠️";
+  position: absolute;
+  left: 0;
+}
+
+/* Protection tips list */
+.tips-section {
+  background-color: #f0faf4;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-secondary);
+}
+
+.tips-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tip-item {
+  padding: var(--spacing-xs) 0;
+  padding-left: var(--spacing-lg);
+  position: relative;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+.tip-item::before {
+  content: "✅";
+  position: absolute;
+  left: 0;
+}
+
+/* Example box */
+.example-box {
+  background-color: #fffbf0;
+  border: 2px solid #f0e0b0;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+}
+
+.example-text {
+  font-size: var(--font-size-base);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* Call to action box */
+.cta-box {
+  background-color: var(--color-bg-white);
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+.cta-box h3 {
+  font-size: var(--font-size-xl);
+  color: var(--color-danger);
+  margin-bottom: var(--spacing-sm);
+}
+
+.cta-box p {
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-base);
+}
+
+/* --- SCAM LIST PAGE --- */
+.scam-list-page {
+  padding: var(--spacing-sm) 0;
+}
+
+.page-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.page-title {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.page-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-light);
+  line-height: 1.6;
+}
+
+/* --- EMERGENCY CONTACTS PAGE --- */
+.emergency-page {
+  padding: var(--spacing-sm) 0;
+}
+
+.urgent-banner {
+  background-color: var(--color-danger);
+  color: var(--color-text-white);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.urgent-banner h2 {
+  font-size: var(--font-size-xl);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.contact-card {
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.contact-name {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.contact-description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-light);
+}
+
+.contact-phone {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  display: block;
+}
+
+.contact-phone:hover {
+  color: var(--color-primary-light);
+}
+
+.contact-website {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* What to do if scammed section */
+.additional-help {
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.additional-help h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.steps-list {
+  padding-left: var(--spacing-lg);
+}
+
+.steps-list li {
+  font-size: var(--font-size-base);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-sm);
+}
+
+.steps-list li strong {
+  color: var(--color-text);
+}
+
+/* --- LOADING & ERROR STATES --- */
+.loading-container,
+.error-container {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.loading-text {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-light);
+}
+
+.error-container h2 {
+  font-size: var(--font-size-xl);
+  color: var(--color-danger);
+  margin-bottom: var(--spacing-sm);
+}
+
+.error-hint {
+  margin-top: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+.error-hint code {
+  background-color: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* --- 404 PAGE --- */
+.not-found-page {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.not-found-page h1 {
+  font-size: var(--font-size-xxl);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ============================================================================
+ * 6. RESPONSIVE DESIGN
+ *
+ * @media queries apply different styles based on screen size.
+ * This ensures the app looks good on phones, tablets, and desktops.
+ *
+ * MOBILE-FIRST would mean writing mobile styles first and using
+ * min-width for larger screens. We use max-width here (desktop-first)
+ * for clarity, since it's more intuitive when learning.
+ * ============================================================================ */
+
+/* Tablets and small screens (768px is a common tablet breakpoint) */
+@media (max-width: 768px) {
+  /* Stack navbar items vertically */
+  .navbar {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+
+  /* Stack nav links horizontally but wrap */
+  .navbar-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Reduce heading sizes */
+  .welcome-title,
+  .page-title,
+  .login-title {
+    font-size: var(--font-size-xl);
+  }
+
+  /* Reduce padding */
+  .main-content {
+    padding: var(--spacing-sm);
+  }
+
+  /* Single column grid on tablets */
+  .scam-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  /* Even smaller text for very small screens */
+  :root {
+    --font-size-base: 16px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+    --font-size-xxl: 28px;
+  }
+
+  .login-card {
+    padding: var(--spacing-md);
+  }
+
+  .navbar-user {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

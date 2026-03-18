@@ -1,0 +1,28 @@
+# ============================================
+# .gitignore — Tells git which files to IGNORE
+# (never track these in version control)
+# ============================================
+
+# ---------- Python ----------
+# Virtual environment folder (created by: python -m venv venv)
+# This contains installed packages — each developer creates their own
+venv/
+__pycache__/        # Python's compiled bytecode cache (auto-generated)
+*.pyc               # Individual compiled Python files
+*.pyo               # Optimized compiled Python files
+.env                # Environment variables (SECRETS! Never commit this)
+
+# ---------- Node / React ----------
+node_modules/       # Installed npm packages (recreated via: npm install)
+dist/               # Built/compiled frontend files (created by: npm run build)
+build/              # Alternative build output folder
+
+# ---------- IDE / Editor ----------
+.vscode/            # VS Code settings
+.idea/              # JetBrains IDE settings
+*.swp               # Vim swap files
+*.swo               # Vim swap files
+.DS_Store           # macOS folder metadata
+
+# ---------- Database ----------
+*.db                # SQLite database files (local data, not for version control)

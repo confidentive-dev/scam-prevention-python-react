@@ -1,0 +1,39 @@
+# =============================================================================
+# requirements.txt — Lists all Python packages this project needs
+#
+# HOW TO USE:
+#   1. Create a virtual environment:  python -m venv venv
+#   2. Activate it:                   source venv/bin/activate  (Mac/Linux)
+#                                     venv\Scripts\activate     (Windows)
+#   3. Install everything:            pip install -r requirements.txt
+# =============================================================================
+
+# FastAPI — A modern, fast web framework for building APIs with Python
+# Think of it as the "engine" that handles incoming web requests
+fastapi==0.115.0
+
+# Uvicorn — The server that actually RUNS our FastAPI application
+# FastAPI is the app, Uvicorn is what serves it to the internet
+uvicorn==0.30.0
+
+# SQLAlchemy — Lets us talk to databases using Python code instead of raw SQL
+# Called an "ORM" (Object-Relational Mapper)
+sqlalchemy==2.0.35
+
+# python-jose — Handles JWT tokens (JSON Web Tokens)
+# JWTs are like digital "ID cards" that prove a user is logged in
+python-jose[cryptography]==3.3.0
+
+# httpx — Makes HTTP requests from Python (like a browser, but in code)
+# We use it to talk to Google's OAuth servers
+httpx==0.27.0
+
+# python-dotenv — Reads secret configuration from a .env file
+# Keeps passwords and API keys OUT of our code
+python-dotenv==1.0.1
+
+# passlib — Password hashing utilities (security best practice)
+passlib[bcrypt]==1.7.4
+
+# python-multipart — Required by FastAPI to handle form data
+python-multipart==0.0.12
